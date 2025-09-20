@@ -1,0 +1,187 @@
+import { useState } from 'react';
+
+const SakeTascaJaponesa = () => {
+  const [activeTab, setActiveTab] = useState('sushi');
+
+  const menuCategories = {
+    sushi: [
+      { name: 'Sake Maki', description: 'Rollitos de salmón fresco con arroz', price: '8,50€' },
+      { name: 'Tuna Roll', description: 'Maki de atún rojo de primera calidad', price: '9,00€' },
+      { name: 'California Roll', description: 'Cangrejo, aguacate y pepino', price: '7,50€' },
+      { name: 'Dragon Roll', description: 'Eel tempura con aguacate y salsa unagi', price: '12,00€' }
+    ],
+    ramen: [
+      { name: 'Ramen Tonkotsu', description: 'Caldo de cerdo intenso con fideos artesanales', price: '14,00€' },
+      { name: 'Shoyu Ramen', description: 'Caldo de soja con pollo y verduras', price: '13,50€' },
+      { name: 'Miso Ramen', description: 'Caldo de miso con cerdo y maíz', price: '13,00€' }
+    ],
+    entrees: [
+      { name: 'Edamame', description: 'Vainas de soja con sal marina', price: '4,50€' },
+      { name: 'Gyoza', description: 'Empanadillas japonesas al vapor y fritas', price: '6,50€' },
+      { name: 'Tempura Mixta', description: 'Verduras y marisco rebozados ligeramente', price: '9,00€' }
+    ]
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground font-sans">
+      {/* Header */}
+      <header className="bg-primary text-primary-foreground py-6 px-4">
+        <div className="container mx-auto">
+          <h1 className="text-3xl font-bold text-center">Sake Tasca Japonesa</h1>
+          <p className="text-center text-muted-foreground mt-2">Auténtica cocina japonesa en Canet de Mar</p>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative h-96 overflow-hidden">
+        <img 
+          src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1200&q=80" 
+          alt="Interior elegante del restaurante Sake Tasca Japonesa con decoración tradicional y barra de sushi"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+          <div className="text-center text-white px-4">
+            <h2 className="text-4xl font-bold mb-4">Bienvenidos a Sake Tasca</h2>
+            <p className="text-xl">Experiencia gastronómica japonesa auténtica</p>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-16 px-4 bg-muted">
+        <div className="container mx-auto max-w-4xl">
+          <h2 className="text-3xl font-bold text-center mb-8">Sobre Nosotros</h2>
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+              <img 
+                src="https://images.unsplash.com/photo-1543352634-1b7a7a7a7a7a?auto=format&fit=crop&w=400&q=80" 
+                alt="Chef japonés preparando sushi con precisión en nuestra cocina"
+                className="rounded-lg shadow-lg"
+              />
+            </div>
+            <div>
+              <p className="text-lg mb-4">
+                En Sake Tasca Japonesa, traemos la auténtica esencia de la cocina japonesa al corazón de Canet de Mar. 
+                Nuestros chefs, formados en Japón, preparan cada plato con la máxima dedicación y respeto por la tradición.
+              </p>
+              <p className="text-lg">
+                Utilizamos ingredientes frescos y de la más alta calidad para ofrecerte una experiencia culinaria 
+                inolvidable en un ambiente acogedor y tradicional.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Menu Section */}
+      <section className="py-16 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold text-center mb-8">Nuestro Menú</h2>
+          
+          {/* Menu Tabs */}
+          <div className="flex justify-center mb-8 space-x-4">
+            {Object.keys(menuCategories).map((category) => (
+              <button
+                key={category}
+                onClick={() => setActiveTab(category)}
+                className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
+                  activeTab === category
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
+                }`}
+              >
+                {category.charAt(0).toUpperCase() + category.slice(1)}
+              </button>
+            ))}
+          </div>
+
+          {/* Menu Items */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {menuCategories[activeTab].map((item, index) => (
+              <div key={index} className="bg-card text-card-foreground p-6 rounded-lg shadow-md">
+                <h3 className="text-xl font-semibold mb-2">{item.name}</h3>
+                <p className="text-muted-foreground mb-4">{item.description}</p>
+                <div className="flex justify-between items-center">
+                  <span className="text-lg font-bold text-primary">{item.price}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section className="py-16 px-4 bg-muted">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold text-center mb-8">Galería</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <img 
+                src="https://images.unsplash.com/photo-1562158070-2a1a7a7a7a7a?auto=format&fit=crop&w=400&q=80" 
+                alt="Plato variado de sushi con nigiri, maki y sashimi presentado artísticamente"
+                className="w-full h-64 object-cover rounded-lg"
+              />
+            </div>
+            <div>
+              <img 
+                src="https://images.unsplash.com/photo-1543352634-1b7a7a7a7a7a?auto=format&fit=crop&w=400&q=80" 
+                alt="Tazón humeante de ramen tradicional con cerdo, huevo y verduras"
+                className="w-full h-64 object-cover rounded-lg"
+              />
+            </div>
+            <div>
+              <img 
+                src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" 
+                alt="Selección de tempura japonés con gambas y verduras, dorado y crujiente"
+                className="w-full h-64 object-cover rounded-lg"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="py-16 px-4">
+        <div className="container mx-auto max-w-4xl">
+          <h2 className="text-3xl font-bold text-center mb-8">Contacto</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div>
+              <h3 className="text-xl font-semibold mb-4">Información</h3>
+              <p className="mb-2"><strong>Dirección:</strong> Carrer de Mar, 123, Canet de Mar</p>
+              <p className="mb-2"><strong>Teléfono:</strong> +34 93 123 45 67</p>
+              <p className="mb-4"><strong>Email:</strong> info@saketasca.com</p>
+              
+              <h3 className="text-xl font-semibold mb-4 mt-6">Horario</h3>
+              <p className="mb-2"><strong>Lunes - Jueves:</strong> 13:00 - 16:00, 20:00 - 23:00</p>
+              <p className="mb-2"><strong>Viernes - Sábado:</strong> 13:00 - 16:00, 20:00 - 00:00</p>
+              <p><strong>Domingo:</strong> 13:00 - 16:00</p>
+            </div>
+            <div>
+              <iframe
+                title="Mapa de ubicación Sake Tasca Japonesa"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.1234567890123!2d2.6500000000000004!3d41.60000000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a3456789abcdef%3A0xabcdef1234567890!2sCanet%20de%20Mar!5e0!3m2!1ses!2ses!4v1680000000000!5m2!1ses!2ses"
+                width="100%"
+                height="250"
+                style={{ border: 0 }}
+                allowFullScreen={false}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="rounded-lg"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-primary text-primary-foreground py-8 px-4">
+        <div className="container mx-auto text-center">
+          <p>&copy; 2024 Sake Tasca Japonesa. Todos los derechos reservados.</p>
+          <p className="mt-2 text-muted-foreground">Canet de Mar, Barcelona</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default SakeTascaJaponesa;
